@@ -74,7 +74,12 @@ setTimeout(()=>{
       if(!sv) throw new Error('그림도 도해도 없다 — 복구 화면에 볼 것이 사실표뿐이다');
       return '도해 패널 · 인라인 SVG';
     }
-    if(!/^img\/\w+\.webp$/.test(im.getAttribute('src'))) throw new Error(im.getAttribute('src'));
+    const src = im.getAttribute('src') || '';
+    const match = /^img\/(\w+)\.webp(?:\?v=([0-9a-f]{12}))?$/.exec(src);
+    if (!match) throw new Error(src);
+    const expectedVersion = (dom.window.PIMGREV || {})[match[1]];
+    if (match[2] !== expectedVersion) throw new Error('그림 버전 불일치: ' + src);
+    if (!fs.existsSync(require('path').join(L.ROOT, 'img', match[1] + '.webp'))) throw new Error('그림 파일 없음: ' + src);
     if(im.getAttribute('loading')!=='lazy') throw new Error('lazy 아님');
     return im.getAttribute('src');
   });
