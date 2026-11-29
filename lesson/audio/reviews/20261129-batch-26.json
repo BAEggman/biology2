@@ -1,0 +1,75 @@
+{
+  "batch": "20261129-batch-26",
+  "status": "accepted_for_integration",
+  "date": "2026-11-29",
+  "by": "Claude Opus 5.5 — 사용자 커밋 30da6a96 의 글 고침으로 다시 잠근 L36b s4 · s6 녹음 · AI 검수(Gemini) · 사람 청취 없음",
+  "clips": 2,
+  "accepted": [
+    {
+      "lesson_id": "L36b",
+      "sid": "s6",
+      "version": "v2",
+      "source_commit": "b5adae460974064210b1efd35ee4efbe53cf78d4",
+      "say_sha256": "c32214a5a899935aabee96e6ae4f0ae65eb2a6418cf21d3ce7bc71c1f94473a1",
+      "spoken_sha256": "c32214a5a899935aabee96e6ae4f0ae65eb2a6418cf21d3ce7bc71c1f94473a1",
+      "wav_sha256": "589a9e223df1c097c4f67424d1740d29a415ef3838108e45c2c80c45b49e9a2a",
+      "mp3_sha256": "a5d2cdecb8f113a306e5bae44a036b608d4c6e1b1b86a731c7bfbe10307b2e36",
+      "duration_sec": 39.24,
+      "content_check": "blind transcript compared with spoken script (spaces/punctuation ignored); every difference resolved by must-hear re-check",
+      "audio_review": "independent Gemini task-mode conversation, MP3 given without script (multimodal audio input, not ASR)",
+      "review_independent": true,
+      "human_listening": false,
+      "pronunciation_status": "CLEAR_ALLOWED_VARIANT",
+      "structural_decode_pass": true,
+      "review": "받아 적기 이상 없음 · 나타낸다 · 엔 · 이 엔 정상 · 둘을→[두를](표준 연음) 허용 · 이어 붙인 자국 없음",
+      "notes": ""
+    },
+    {
+      "lesson_id": "L36b",
+      "sid": "s4",
+      "version": "v4",
+      "source_commit": "b5adae460974064210b1efd35ee4efbe53cf78d4",
+      "say_sha256": "0eb66359367f350597013e3b77aa16ffb2ce1f31efe6af209b4721a49f195d09",
+      "spoken_sha256": "2f7e00083eeec75e9b8f569f367e4fd79418e898a527b10fbee22a1f91895b83",
+      "wav_sha256": "97e91daa586e0c69aaae0b59994aa35356e5089a37ce4d3256322bf2f565f32c",
+      "mp3_sha256": "0c8c50876a4124c4f4c6d6f5d3fca89e687d0e56ba061284a137527081ef63b6",
+      "duration_sec": 57.144,
+      "content_check": "blind transcript compared with spoken script (spaces/punctuation ignored); every difference resolved by must-hear re-check",
+      "audio_review": "independent Gemini task-mode conversation, MP3 given without script (multimodal audio input, not ASR)",
+      "review_independent": true,
+      "human_listening": false,
+      "pronunciation_status": "CLEAR_ALLOWED_VARIANT",
+      "structural_decode_pass": true,
+      "review": "쌍둥이 · 자루 · 염색체(두 번 모두 ㅊ 거센소리) · 유전자 · 반수체 · 필요가 필청 정상 · 나뉜→[나닌](ㅟ 단모음화 — 고리 · 답 낱말 아님, 「몸은 아직 붙어 있고, 나닌 양쪽 모두 자루가 한 개다」 문맥으로 뜻 통함 · 다섯 판 중 넷이 같은 버릇이라 허용) · 이어 붙인 자국 없음",
+      "notes": ""
+    }
+  ],
+  "rejected_attempts": [
+    {
+      "id": "L36b_s4_v2",
+      "status": "REDO",
+      "why": "염색체 수→[염색쩨 수](필청 · 확신 높음 · 오해 위험) · 나뉜→나닌 · 쌍둥이→쌍둥히"
+    },
+    {
+      "id": "L36b_s4_v3",
+      "status": "REDO",
+      "why": "쌍둥이→상둥이 · 나뉜 양쪽→난인 약쪽 · 염색체→염색제 (발음 주의 줄을 넣고 다시 읽혔으나 더 나빠짐)"
+    },
+    {
+      "id": "L36b_s4_v5",
+      "status": "REDO",
+      "why": "자루→자로(필청 · 「자로」 오해 위험) · 유전자→요전자"
+    },
+    {
+      "id": "L36b_s4_v6",
+      "status": "REDO",
+      "why": "나뉜→나닌 · 배우자→배우저 · 형질→횽질 · 반수체→반수차"
+    }
+  ],
+  "reviews": {},
+  "acceptance_policy": "뜻이 통하는 가벼운 발음 흔들림은 수용 · 누락/뜻 뒤집힘/수 · 방향 · 부정의 잘못은 다시(사용자 기준)",
+  "method_limit": "AI 검수(따로 연 Gemini 대화가 MP3 를 원문 없이 받아 적고, 다른 곳은 A/B 필청으로 다시 확인). 사람이 듣지 않았다 — human_listening false.",
+  "note": "s6 은 첫 판(BIO5 둘째 번호), s4 는 다섯째 판(발음 주의 줄 없이 읽힌 판). s4 셋째~다섯째 판은 Chrome 탭 3개에서 동시에 만들고 탭마다 따로 검수함(사용자 요청)",
+  "lesson": "발음 주의 줄을 많이 넣을수록 다른 낱말이 흐트러졌다 — 주의 줄 없는 판이 가장 깨끗했다. 「나뉜」은 Kore 가 거의 늘 [나닌]으로 읽는다",
+  "review_input": "검수는 WAV 를 원문 없이 새 태스크 대화에 붙여 받음 — WAV 의 sha256 이 검수 기록에 있다"
+}
