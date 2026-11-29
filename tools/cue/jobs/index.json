@@ -174,23 +174,23 @@
     }
    }
   },
-  "1129_그림교정": {
+  "1129_biology_three_restoration": {
    "날짜": "2026-11-29",
    "닿은": {
-    "L23a|s2": {
-     "hook": "204099b665c1",
-     "obj": "7baefe69284a"
+    "L23a|s3": {
+     "hook": "f3a94db427c7",
+     "obj": "d44bbbae3155"
     },
     "L23a|s5": {
      "hook": "7dd8e95b4f07",
-     "obj": "5fbbe2f92cb6"
+     "obj": "1da076393b2a"
     },
     "L23a|s6": {
      "hook": "f99af4685d99",
-     "obj": "eaf616701319"
+     "obj": "b995c9fe5be6"
     },
     "L23a|s7": {
-     "hook": "879bdab07e21",
+     "hook": "f71d28537563",
      "obj": "b3a5f25e3ff1"
     },
     "L23a|s9": {
@@ -215,27 +215,23 @@
     },
     "L34b|s14": {
      "hook": "c22f12ec55ec",
-     "obj": "71f3cc1a9365"
+     "obj": "19d4bea56a37"
     },
     "L36b|s3": {
      "hook": "3c6c689fc6f8",
-     "obj": "9d90fa4be442"
+     "obj": "3a2784874697"
     },
     "L36b|s5": {
      "hook": "e7b2c49dd894",
      "obj": "3a3d2016a4dd"
     },
     "L36b|s6": {
-     "hook": "c2c85eedde3d",
-     "obj": "09bc0256b768"
+     "hook": "cd6fa56f01cb",
+     "obj": "62f91bdbda3a"
     },
     "L36b|s8": {
      "hook": "3c83101cd798",
-     "obj": "ce46c98f14d8"
-    },
-    "L23a|s3": {
-     "hook": "f3a94db427c7",
-     "obj": "3c0cb93772d0"
+     "obj": "422fd3544b13"
     }
    }
   }
