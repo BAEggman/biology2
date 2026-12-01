@@ -1,0 +1,45 @@
+{
+  "batch": "20261201-batch-28",
+  "status": "accepted_for_integration",
+  "date": "2026-12-01",
+  "by": "Claude Opus 5.5 — L04c s9 다시 만들기(묶음 27 의 v3 가 원신관을 [원신광]으로 읽음) · Gemini 태스크 · Kore · 세 판 가운데 고름 · AI 검수(따로 연 Gemini 태스크 대화가 WAV 를 원문 없이 받아 적음) · 사람 청취 없음",
+  "clips": 1,
+  "accepted": [
+    {
+      "lesson_id": "L04c",
+      "sid": "s9",
+      "version": "v5",
+      "source_commit": "d55d17228e9b9acdd71fc184a6de17d22535326d",
+      "say_sha256": "8f17be457a5dfa49c0903af311555f3d9c43e07c2aa605c3864789ff729b33f7",
+      "spoken_sha256": "8f17be457a5dfa49c0903af311555f3d9c43e07c2aa605c3864789ff729b33f7",
+      "wav_sha256": "a6fda908ff77837a03677b337bd34bfc72c561f3551059fdc0d1f7676367d947",
+      "mp3_sha256": "b40ab53f66a59ee0c0c51497723abe5d37c9ce1dbce1d4c6ac2e0b2551c6a0c3",
+      "duration_sec": 27.648,
+      "content_check": "blind transcript compared with spoken script (spaces/punctuation ignored); every difference resolved by must-hear re-check",
+      "audio_review": "independent Gemini task-mode conversation, MP3 given without script (multimodal audio input, not ASR)",
+      "review_independent": true,
+      "human_listening": false,
+      "pronunciation_status": "CLEAR_ALLOWED_VARIANT",
+      "structural_decode_pass": true,
+      "review": "받아 적기 원문과 같음 · 원신관과 [원-신-관-과] 또렷 · 콩팥을→[콩파틀](표준 발음) · 있는→[인는] · 구별하자→[구벼라자](표준) · 이어 붙인 자국 없음",
+      "notes": ""
+    }
+  ],
+  "rejected_attempts": [
+    {
+      "id": "L04c_s9_v4",
+      "status": "REDO",
+      "why": "내보내는→[내보래는] · 나타낸다→[아타낸다] · 콩팥을→[콩파텔]"
+    },
+    {
+      "id": "L04c_s9_v6",
+      "status": "REDO",
+      "why": "나타낸다→[라타낸다]"
+    }
+  ],
+  "reviews": {},
+  "acceptance_policy": "뜻이 통하는 가벼운 발음 흔들림은 수용 · 누락/뜻 뒤집힘/수 · 방향 · 부정의 잘못은 다시(사용자 기준)",
+  "method_limit": "AI 검수(따로 연 Gemini 대화가 MP3 를 원문 없이 받아 적고, 다른 곳은 A/B 필청으로 다시 확인). 사람이 듣지 않았다 — human_listening false.",
+  "note": "발음 주의 한 줄(원신관과 받침 ㄴ)만 넣고 같은 대본으로 세 판을 따로 만듦",
+  "review_input": "생성 대화의 ZIP 을 같은 브라우저에서 받아(sha256 이 내려받은 ZIP 과 같음) 새 태스크 대화에 clips.zip 으로 붙임 · 원문 없음"
+}
