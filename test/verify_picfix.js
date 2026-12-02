@@ -89,7 +89,8 @@ console.log('\n── C. 제안 2: 오답 복구 ──');
 T('picFix DOM 존재', ()=>eq((h.match(/id="picFix"/g)||[]).length,1));
 T('pfNext 생성 코드 존재', ()=>eq((h.match(/id="pfNext"/g)||[]).length,1));
 T('CSS .picfix 존재', ()=>eq(/\.picfix\{/.test(h),true));
-T('발동 조건 g<=3', ()=>eq(/g<=3 && pidList\(PMAP\[id\]\)\.length/.test(h),true));
+/* [2026-12-02] 새 과 정거장(LMAP)에만 걸린 카드도 복구 화면을 띄운다 */
+T('발동 조건 g<=3', ()=>eq(/g<=3 && \(pidList\(PMAP\[id\]\)\.length \|\| lesList\(id\)\.length\)/.test(h),true));
 T('DB.picFix 토글 반영', ()=>eq(/DB\.picFix!==0/.test(h),true));
 T('설정 체크박스 존재', ()=>eq((h.match(/id="fPicFix"/g)||[]).length,1));
 T('advance() 분리됨', ()=>eq((h.match(/function advance\(\)/g)||[]).length,1));
