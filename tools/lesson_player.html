@@ -433,6 +433,8 @@ shufLabel();
 document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev(); else if (e.key === ' ') { e.preventDefault(); $('bPlay').click(); } });
 if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
 setMode('tour'); repPaint(); chainPaint();
+// [2026-12-02] SRS 카드에서 온 주소(<과>.html#s4) — 그 정거장을 밝힌 채 멈춰 둔다(자동 시작은 i !== -1 이라 건너뛴다)
+{ const m = /^#(s\d+)$/.exec(location.hash), k = m ? stops.findIndex(st => st.sid === m[1]) : -1; if (k >= 0) go(k); }
 let autoStart = true;
 try { autoStart = localStorage.getItem('lesson_auto_start') !== '0'; } catch (_) {}
 function autoLabel() { $('bAuto').textContent = '자동 시작 ' + (autoStart ? '켜짐' : '꺼짐'); $('bAuto').classList.toggle('on', autoStart); $('bAuto').setAttribute('aria-pressed', String(autoStart)); }

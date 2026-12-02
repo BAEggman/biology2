@@ -131,9 +131,34 @@ warns.forEach(w=>log('  ⚠ '+w));
 if(errs.length){ errs.slice(0,20).forEach(e=>console.error('  ✗ '+e));
   die(`오류 ${errs.length}건`); }
 
+/* ── 3b. 새 과(lessons/*.json) 정거장 지도 [2026-12-02] ─────────────────
+   SRS 는 PMAP(옛 판)만 보고 있어, 새 과 정거장에만 걸린 카드 1,800장은 그림 링크가 안 떴다.
+   LMAP  카드 → ['과.정거장', …]  (구역(box)이 있는 정거장 먼저 · 셋까지)   — index.html 에 심는다
+   LSTOP '과.정거장' → [과 제목, 소품(obj), 고리(hook)]   — lesson/stops.js 로 따로 낸다(index.html 을 400KB 부풀리지 않게) */
+const LL=require('./tools/lesson_lib');
+const LMAP={}, LSTOP={};
+{
+  const pidx=LL.panelIndex(), tag=t=>String(t||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  const cut=(t,n)=>{ t=tag(t); return t.length>n ? t.slice(0,n-1)+'…' : t; };
+  const hits={};
+  for(const L of LL.lessons()) for(const st of L.stops){
+    for(const cid of LL.stopCards(st,pidx)){
+      if(!CARD.has(cid)) die(`${L.id} ${st.sid}: 없는 카드 ID "${cid}"`);
+      (hits[cid]=hits[cid]||[]).push({L,st});
+    }
+  }
+  for(const cid of Object.keys(hits).sort()){
+    const h=hits[cid].slice().sort((a,b)=>(b.st.box?1:0)-(a.st.box?1:0)).slice(0,3);
+    LMAP[cid]=h.map(x=>x.L.id+'.'+x.st.sid);
+    for(const x of h){ const k=x.L.id+'.'+x.st.sid;
+      if(!LSTOP[k]) LSTOP[k]=[cut(x.L.title.split(' — ')[0],40), cut(x.st.obj,90), cut(x.st.hook,90)]; }
+  }
+}
+
 /* ── 4. 주입 ───────────────────────────────────────────────────────── */
 const block='/*BUILD:START — build.js 생성물. 손으로 고치지 말 것. 사실표(sketchy.html)를 고치고 다시 돌린다.*/'
- +'var PIMGREV='+JSON.stringify(PIMGREV)
+ +'var LMAP='+JSON.stringify(LMAP)
+ +';var PIMGREV='+JSON.stringify(PIMGREV)
  +';var PMAP='+JSON.stringify(PMAP)
  +';var PROW='+JSON.stringify(PROW)
  +';var PTIT='+JSON.stringify(PTIT)
@@ -178,4 +203,5 @@ report.sort((a,b)=>a.pid.localeCompare(b.pid)).forEach(r=>{
 /* ── 6. 쓰기 ───────────────────────────────────────────────────────── */
 if(CHECK){ log('\n✅ --check 통과 (아무것도 쓰지 않았다)'); process.exit(0); }
 fs.writeFileSync(IX,out); fs.writeFileSync(REPORT,md);
+fs.writeFileSync(path.join(ROOT,'lesson','stops.js'),'/* build.js 생성물 — 새 과 정거장의 [과 제목, 소품, 고리]. SRS(index.html)가 카드 아래 링크에 쓴다. 손으로 고치지 말 것. */\nvar LSTOP='+JSON.stringify(LSTOP)+';\n');
 log(`\n✅ index.html 갱신 (${(Buffer.byteLength(out)/1048576).toFixed(2)}MB) · links_report.md ${(Buffer.byteLength(md)/1024).toFixed(0)}KB`);
