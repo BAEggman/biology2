@@ -1901,7 +1901,7 @@ function grade(g){
   }
   DB.sess.i++;
   save();
-  if(DB.picFix!==0 && g<=3 && (pidList(PMAP[id]).length || lesList(id).length)){ showPicFix(id); return; }
+  if(DB.picFix!==0 && g<=3 && lesList(id).length){ showPicFix(id); return; }   /* [2026-12-03] 사용자 요청 — 틀렸을 때 옛 그림판은 펴지 않고 새 과 정거장만 */
   advance();
 }
 
@@ -1934,7 +1934,7 @@ function showPicFix(id){
   var noimg={}; PNOIMG.forEach(function(p){ noimg[p]=1; });
   var out='<div class="pfhead">🖼 그림으로 복구</div>';
   if(lesList(id).length) out+='<div class="pfpanel leslink">'+lesHTML(id)+'</div>';
-  pidList(PMAP[id]).forEach(function(pid){
+  if(false) pidList(PMAP[id]).forEach(function(pid){   /* [2026-12-03] 옛 그림판 펴기 끔(사용자 요청) */
     out+='<div class="pfpanel"><div class="pftit">'+esc(PTIT[pid]||pid)+'</div>';
     /* [2026-08-21] 도해 판은 webp 가 없어 여기서 아무 그림도 안 나왔다 — 460장이 그랬다.
        PSVG 에 원본이 있으면 그대로 심는다. 래스터보다 선명하고 확대해도 안 깨진다. */
