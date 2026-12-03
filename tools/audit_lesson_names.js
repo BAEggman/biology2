@@ -27,17 +27,23 @@ const DEMO = /^(그|이|저|여기|거기|우리|서로|모두|각각|다시|아
 const JOSA = /(으로부터|로부터|에서부터|으로|은|는|이|가|을|를|의|에|에서|로|와|과|도|만|부터|까지|보다|처럼|이라|라고|이고|고|며|면서|하고|한|하는|된|되는|들|만이|에는|에도|이나|나|성|째)$/;
 function isLoan(t) { if (t.length < 3 || TAIL.test(t) || DEMO.test(t)) return false; let eu = 0, st = 0; for (const ch of t) { if (EU.has(ch)) eu++; if (STRONG.has(ch)) st++; } return st > 0 || eu >= 2 || (eu >= 1 && t.length >= 4); }
 const hookOf = n => HOOKS[n] || (ALIAS[n] && HOOKS[ALIAS[n]]) || null;
+const ITEM = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/item_links.json'), 'utf8'))['목록']; } catch (e) { return {}; } })();
 const idx = panelIndex(); const rows = [];
 const SUB = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
 const seen = new Set();
 for (const L of lessons()) { const objAll = L.stops.map(s => strip(s.obj || '')).join(' ¦ '), looseAll = L.stops.map(s => strip(s.obj || '') + ' ' + strip(s.hook || '') + ' ' + strip(s.say || '')).join(' ¦ ');
  for (const s of L.stops) {
-  const ids = stopCards(s, idx); if (!ids.length) continue;
+  const ids = stopCards(s, idx), items = ITEM[L.id + '.' + s.sid] || []; if (!ids.length && !items.length) continue;
   // ★ 증거는 그 과의 obj 전부 — 답이 목록인 카드는 여러 정거장에 한 조각씩 걸린다(옛 감사의 「걸린 판 전부의 합」과 같은 까닭)
   const obj = objAll, loose = looseAll;
   const terms = new Set();
   for (const id of ids) { const c = CARDS[id.replace(/#\d+$/, '')] || CARDS[id]; if (!c) continue;
     const ans = strip((c.a || '') + ' ' + (Array.isArray(c.it) ? c.it.join(' ') : ''));
+    for (let t of (ans.match(/[가-힣]{2,}/g) || [])) { t = t.replace(JOSA, ''); if (isLoan(t) && !MISS.has(t) && !NAMEX.has(t)) terms.add(t); }
+    for (let t of (ans.match(/[A-Za-z][A-Za-z0-9₀-₉]*[A-Za-z0-9₀-₉]/g) || [])) { t = t.replace(/[₀-₉]/g, ch => SUB[ch]); if (!KNOWN.has(t) && !/^[a-z]+$/.test(t) && !/^[A-Z][a-z]{3,}$/.test(t)) terms.add(t); }
+  }
+  // [2026-12-03] 항목 연결(tools/item_links.json) — 그 정거장이 맡은 항목의 이름만 센다
+  for (const e of items) { const ans = strip(e.item || '');
     for (let t of (ans.match(/[가-힣]{2,}/g) || [])) { t = t.replace(JOSA, ''); if (isLoan(t) && !MISS.has(t) && !NAMEX.has(t)) terms.add(t); }
     for (let t of (ans.match(/[A-Za-z][A-Za-z0-9₀-₉]*[A-Za-z0-9₀-₉]/g) || [])) { t = t.replace(/[₀-₉]/g, ch => SUB[ch]); if (!KNOWN.has(t) && !/^[a-z]+$/.test(t) && !/^[A-Z][a-z]{3,}$/.test(t)) terms.add(t); }
   }
