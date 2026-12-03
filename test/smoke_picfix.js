@@ -46,7 +46,7 @@ setTimeout(()=>{
       const cur=$('rNum').textContent;
       // 현재 카드 id는 picLink 표시 여부로 판별
       asHuman(); d.querySelector('.qcard').click();         // reveal
-      const hasPic = vis($('picLink'));
+      const hasPic = vis($('lesLink'));   /* [2026-12-03] 복구 화면은 새 과 정거장(lesLink)이 걸린 카드에서만 뜬다 */
       if(hasPic){ found=cur; return '카드 '+cur+' (그림 있음), '+hops+'장 만에'; }
       const btn=d.querySelector('.gbtn[data-g="5"]');       // 그림 없으면 정답 처리하고 넘김
       if(!btn) throw new Error('등급 버튼 없음');
@@ -65,38 +65,19 @@ setTimeout(()=>{
     if($('rNum').textContent!==before) throw new Error('카드가 넘어가 버림');
     return '열림 · 등급숨김 · 카드 유지';
   });
-  T('  이미지 태그 src가 img/*.webp', ()=>{
-    const im=$('picFix').querySelector('img.pfimg');
-    if(!im){
-      /* [2026-08-21] 예전에는 여기서 그냥 통과시켰다 — 그래서 도해 판이 그림 없이
-         복구되는 것을 460장이나 놓쳤다. 이제 인라인 SVG 가 있어야 통과한다. */
-      const sv=$('picFix').querySelector('.pfsvg svg');
-      if(!sv) throw new Error('그림도 도해도 없다 — 복구 화면에 볼 것이 사실표뿐이다');
-      return '도해 패널 · 인라인 SVG';
-    }
-    const src = im.getAttribute('src') || '';
-    const match = /^img\/(\w+)\.webp(?:\?v=([0-9a-f]{12}))?$/.exec(src);
-    if (!match) throw new Error(src);
-    const expectedVersion = (dom.window.PIMGREV || {})[match[1]];
-    if (match[2] !== expectedVersion) throw new Error('그림 버전 불일치: ' + src);
-    if (!fs.existsSync(require('path').join(L.ROOT, 'img', match[1] + '.webp'))) throw new Error('그림 파일 없음: ' + src);
-    if(im.getAttribute('loading')!=='lazy') throw new Error('lazy 아님');
-    return im.getAttribute('src');
+  /* [2026-12-03] 사용자 요청 — 틀렸을 때 옛 그림판(그림 · 사실표 · 전체 장면 링크)은 펴지 않는다. 새 과 정거장 링크만. */
+  T('  새 과 정거장 링크가 있다', ()=>{
+    const a=$('picFix').querySelector('.leslink a[href^="lesson/"]');
+    if(!a) throw new Error('정거장 링크 없음');
+    const m=/^lesson\/(L\w+)\.html#(s\d+)$/.exec(a.getAttribute('href'));
+    if(!m) throw new Error(a.getAttribute('href'));
+    if(!fs.existsSync(require('path').join(L.ROOT,'lesson',m[1]+'.html'))) throw new Error('과 파일 없음: '+m[1]);
+    return a.getAttribute('href');
   });
-  T('  요약 + 사실표가 함께 있다', ()=>{
+  T('  옛 그림판은 펴지 않는다', ()=>{
     const box=$('picFix');
-    const rows=box.querySelectorAll('table.pftab tr').length;
-    if(!rows) throw new Error('사실표 0행');
-    if(!box.querySelector('.pfbr')) throw new Error('요약 없음');
-    if(!box.querySelector('.pftit').textContent.trim()) throw new Error('제목 비어있음');
-    return '사실표 '+rows+'행 · 요약 있음 · 제목 "'+box.querySelector('.pftit').textContent+'"';
-  });
-  T('  전체 장면 링크가 살아있는 패널을 가리킨다', ()=>{
-    const a=$('picFix').querySelector('.pfmore');
-    const pid=a.getAttribute('href').split('#')[1];
-    const PTIT=JSON.parse(fs.readFileSync(FILE,'utf8').match(/var PTIT=(\{.*?\});/s)[1]);
-    if(!PTIT[pid]) throw new Error('죽은 참조: '+pid);
-    return pid+' → '+PTIT[pid];
+    if(box.querySelector('img.pfimg, .pfsvg, table.pftab, .pfmore')) throw new Error('옛 그림판이 나왔다');
+    return '없음';
   });
 
   T('Space 키로 계속 → 다음 카드 · ★ 그 카드의 정답은 숨겨져 있어야 한다', ()=>{
@@ -115,7 +96,7 @@ setTimeout(()=>{
     /* 그림 걸린 카드를 하나 더 찾아 오답 처리하고, 이번에는 버튼을 직접 클릭한다 */
     for(let i=0;i<400;i++){
       asHuman(); d.querySelector('.qcard').click();
-      if(vis($('picLink'))) break;
+      if(vis($('lesLink'))) break;
       d.querySelector('.gbtn[data-g="5"]').click();
       if(!vis($('review'))) throw new Error('세션이 끝나버림');
     }
@@ -134,7 +115,7 @@ setTimeout(()=>{
        전파 차단으로는 안 잡힌다. reveal() 이 시각으로 막는다(복구 화면 닫고 450ms). */
     for(let i=0;i<400;i++){
       asHuman(); d.querySelector('.qcard').click();
-      if(vis($('picLink'))) break;
+      if(vis($('lesLink'))) break;
       d.querySelector('.gbtn[data-g="5"]').click();
       if(!vis($('review'))) throw new Error('세션이 끝나버림');
     }
