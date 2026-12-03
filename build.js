@@ -134,9 +134,18 @@ if(errs.length){ errs.slice(0,20).forEach(e=>console.error('  ✗ '+e));
 /* ── 3b. 새 과(lessons/*.json) 정거장 지도 [2026-12-02] ─────────────────
    SRS 는 PMAP(옛 판)만 보고 있어, 새 과 정거장에만 걸린 카드 1,800장은 그림 링크가 안 떴다.
    LMAP  카드 → ['과.정거장', …]  (구역(box)이 있는 정거장 먼저 · 셋까지)   — index.html 에 심는다
-   LSTOP '과.정거장' → [과 제목, 소품(obj), 고리(hook)]   — lesson/stops.js 로 따로 낸다(index.html 을 400KB 부풀리지 않게) */
+   LSTOP '과.정거장' → [과 제목, 소품(obj), 고리(hook), 상자 x, y, w, h, 그림 W, H, 해시]   — lesson/stops.js 로 따로 낸다(index.html 을 400KB 부풀리지 않게) */
 const LL=require('./tools/lesson_lib');
 const LMAP={}, LSTOP={};
+/* [2026-12-03] 틀렸을 때 그 정거장의 소품 부분을 잘라 보인다 — [상자 x, y, w, h, 그림 W, H, 그림 해시 12자]. 상자가 여럿이면 합친 것 */
+const LREV={};
+function stopCrop(L,st){
+  if(!st.box) return [];
+  const bs=Array.isArray(st.box[0])?st.box:[st.box];
+  const x0=Math.min(...bs.map(b=>b[0])), y0=Math.min(...bs.map(b=>b[1])), x1=Math.max(...bs.map(b=>b[0]+b[2])), y1=Math.max(...bs.map(b=>b[1]+b[3]));
+  if(!(L.id in LREV)){ const f=path.join(ROOT,'lesson',L.img); LREV[L.id]=fs.existsSync(f)?require('crypto').createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0,12):''; }
+  return [x0,y0,x1-x0,y1-y0,L.w,L.h,LREV[L.id]];
+}
 {
   const pidx=LL.panelIndex(), tag=t=>String(t||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
   const cut=(t,n)=>{ t=tag(t); return t.length>n ? t.slice(0,n-1)+'…' : t; };
@@ -148,10 +157,11 @@ const LMAP={}, LSTOP={};
     }
   }
   for(const cid of Object.keys(hits).sort()){
-    const h=hits[cid].slice().sort((a,b)=>(b.st.box?1:0)-(a.st.box?1:0)).slice(0,3);
+    /* [2026-12-03] 셋 → 여섯: 답이 여러 항목인 카드는 항목마다 정거장이 걸린다(이뇨제 3계열 = 세 기계) */
+    const h=hits[cid].slice().sort((a,b)=>(b.st.box?1:0)-(a.st.box?1:0)).slice(0,6);
     LMAP[cid]=h.map(x=>x.L.id+'.'+x.st.sid);
     for(const x of h){ const k=x.L.id+'.'+x.st.sid;
-      if(!LSTOP[k]) LSTOP[k]=[cut(x.L.title.split(' — ')[0],40), cut(x.st.obj,90), cut(x.st.hook,90)]; }
+      if(!LSTOP[k]) LSTOP[k]=[cut(x.L.title.split(' — ')[0],40), cut(x.st.obj,90), cut(x.st.hook,90)].concat(stopCrop(x.L,x.st)); }
   }
 }
 
