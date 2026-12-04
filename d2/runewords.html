@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>그림으로 외우는 디아블로 2 — 룬워드 룬 순서</title>
+<style>
+  :root { --ink:#1f2a2a; --sub:#5b6766; --line:#dfe5e3; --bg:#f6f7f5; --acc:#8a3b12; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; word-break:keep-all; }
+  main { max-width:1000px; margin:0 auto; padding:18px 14px 40px; }
+  h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:17px; margin:26px 0 8px; }
+  .lead { color:var(--sub); margin:0 0 12px; font-size:14px; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:10px; padding:7px 13px; cursor:pointer; color:var(--ink); }
+  button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .bar { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .rw { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:12px; }
+  .head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .name { font-size:22px; font-weight:800; color:var(--acc); } .meta { font-size:13px; color:var(--sub); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 8px; align-items:center; }
+  .rn { width:96px; text-align:center; } .rn img { width:88px; height:88px; border-radius:12px; border:1px solid var(--line); display:block; margin:0 auto; background:#fff; }
+  .rn b { display:block; font-size:15px; } .rn span { font-size:12px; color:var(--sub); }
+  .arrow { color:var(--sub); font-size:18px; }
+  .story { margin:0 0 8px; font-size:15px; }
+  .quiz .rn b, .quiz .rn span, .quiz .story.hideq { visibility:hidden; }
+  .quiz .rw.open .rn b, .quiz .rw.open .rn span, .quiz .rw.open .story { visibility:visible; }
+  .legend { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .lg { display:flex; gap:8px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:10px; padding:6px; font-size:13px; }
+  .lg img { width:44px; height:44px; border-radius:8px; }
+  .other { margin-top:22px; font-size:14px; color:var(--sub); } .other a { color:var(--acc); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>그림으로 외우는 디아블로 2 — 인기 룬워드 8개의 룬 순서</h1>
+  <p class="lead">룬마다 이름 소리를 닮은 물건 하나를 정했습니다(Jah = 자, Ber = 벨, Mal = 말 …). 룬워드는 그 물건들이 차례대로 나오는 짧은 이야기로 외웁니다. <b>시험</b>을 누르면 룬 이름이 가려지고, 그림만 보고 떠올린 뒤 카드를 눌러 확인해요. 이야기 음성은 Gemini 로 녹음했습니다.</p>
+  <div class="bar"><button id="mStudy" class="on">외우기</button><button id="mQuiz">시험 — 그림만 보고 떠올리기</button><button id="mShuffle">순서 섞기</button></div>
+  <div id="list"></div>
+  <h2>룬 그림 사전(번호 = 룬 순위)</h2>
+  <div class="legend" id="legend"></div>
+  <p class="other">같은 방식의 다른 맛보기 → <a href="taste.html">디아블로 2 방어구 방어도</a> · <a href="../en/taste.html">영단어</a> · <a href="../taste.html">생물</a> · <a href="../../sketchy/taste.html">한의학</a></p>
+</main>
+<script>
+const D = {"runes": {"jah": {"en": "Jah", "n": 31, "ko": "자", "peg": "자(눈금자)"}, "ith": {"en": "Ith", "n": 6, "ko": "이스", "peg": "이(이빨)"}, "ber": {"en": "Ber", "n": 30, "ko": "베르", "peg": "벨(종)"}, "mal": {"en": "Mal", "n": 23, "ko": "말", "peg": "말"}, "ist": {"en": "Ist", "n": 24, "ko": "이스트", "peg": "이스트 빵"}, "tal": {"en": "Tal", "n": 7, "ko": "탈", "peg": "탈"}, "thul": {"en": "Thul", "n": 10, "ko": "술", "peg": "술"}, "ort": {"en": "Ort", "n": 9, "ko": "오르트", "peg": "오르다(사다리)"}, "amn": {"en": "Amn", "n": 11, "ko": "앰", "peg": "앰뷸런스"}, "ral": {"en": "Ral", "n": 8, "ko": "랄", "peg": "랄라 노래(새)"}, "tir": {"en": "Tir", "n": 3, "ko": "티르", "peg": "티(찻잔)"}, "sol": {"en": "Sol", "n": 12, "ko": "솔", "peg": "솔"}, "eth": {"en": "Eth", "n": 5, "ko": "에스", "peg": "에스(S)자 뱀"}, "lo": {"en": "Lo", "n": 28, "ko": "로", "peg": "로봇"}, "ohm": {"en": "Ohm", "n": 27, "ko": "옴", "peg": "옴~ 명상(스님)"}, "el": {"en": "El", "n": 1, "ko": "엘", "peg": "엘리베이터"}, "dol": {"en": "Dol", "n": 14, "ko": "돌", "peg": "돌"}, "um": {"en": "Um", "n": 22, "ko": "움", "peg": "움막"}}, "words": [{"w": "Enigma", "ko": "수수께끼", "base": "갑옷 · 3소켓", "runes": ["jah", "ith", "ber"], "story": "수수께끼 풀기: 자로 이빨을 재자 벨이 울린다.", "say": "에니그마는 수수께끼. 수수께끼를 풀려고 자로 이빨을 재자, 벨이 딸랑 울린다. 자, 이스, 베르.", "audio": "01_enigma.mp3"}, {"w": "Infinity", "ko": "무한", "base": "폴암 · 4소켓", "runes": ["ber", "mal", "ber", "ist"], "story": "벨 사이를 끝없이 도는 말: 벨 · 말 · 벨, 그리고 이스트 빵.", "say": "인피니티는 무한. 벨과 벨 사이를 말이 끝없이 돈다. 벨, 말, 벨. 지친 말은 마지막에 이스트 빵을 먹는다. 베르, 말, 베르, 이스트.", "audio": "02_infinity.mp3"}, {"w": "Spirit", "ko": "영혼", "base": "검 · 방패 · 4소켓", "runes": ["tal", "thul", "ort", "amn"], "story": "영혼이 탈을 쓰고 술을 마시고 사다리를 오르다 앰뷸런스에 실려 간다.", "say": "스피릿은 영혼. 영혼이 탈을 쓰고, 술을 마시고, 사다리를 오르다가, 결국 앰뷸런스에 실려 간다. 탈, 술, 오르트, 앰.", "audio": "03_spirit.mp3"}, {"w": "Insight", "ko": "통찰", "base": "폴암 · 지팡이 · 4소켓", "runes": ["ral", "tir", "tal", "sol"], "story": "랄라 노래하고, 차 한 잔(티), 탈을 쓰고, 솔로 닦으면 통찰이 온다.", "say": "인사이트는 통찰. 랄라 노래 부르고, 차 한 잔 마시고, 탈을 쓰고, 솔로 마음을 닦으면 통찰이 온다. 랄, 티르, 탈, 솔.", "audio": "04_insight.mp3"}, {"w": "Grief", "ko": "슬픔", "base": "검 · 도끼 · 5소켓", "runes": ["eth", "tir", "lo", "mal", "ral"], "story": "S자 뱀이 찻잔을 엎자, 로봇이 말을 타고 슬픈 랄라를 부른다.", "say": "그리프는 슬픔. S자 뱀이 찻잔을 엎어 버리자, 로봇이 말을 타고 떠나며 슬픈 랄라를 부른다. 에스, 티르, 로, 말, 랄.", "audio": "05_grief.mp3"}, {"w": "Call to Arms", "ko": "소집", "base": "무기 · 5소켓", "runes": ["amn", "ral", "mal", "ist", "ohm"], "story": "앰뷸런스 사이렌이 랄라 울리자 말이 이스트 빵을 물고 달려오고, 스님이 옴 하고 소집 완료.", "say": "콜 투 암즈는 소집 나팔. 앰뷸런스 사이렌이 랄라 울리자, 말이 이스트 빵을 물고 달려오고, 마지막에 스님이 옴, 하고 소집을 마친다. 앰, 랄, 말, 이스트, 옴.", "audio": "06_cta.mp3"}, {"w": "Fortitude", "ko": "불굴", "base": "무기 · 갑옷 · 4소켓", "runes": ["el", "sol", "dol", "lo"], "story": "엘리베이터에서 내린 불굴의 로봇이 솔로 돌을 닦는다 — 엘 · 솔 · 돌 · 로.", "say": "포티튜드는 불굴. 엘리베이터에서 내려, 솔로, 돌을 닦는, 불굴의 로봇. 엘, 솔, 돌, 로.", "audio": "07_fortitude.mp3"}, {"w": "Chains of Honor", "ko": "명예의 사슬", "base": "갑옷 · 4소켓", "runes": ["dol", "um", "ber", "ist"], "story": "돌로 지은 움막에 벨을 달고, 이스트 빵을 명예의 사슬로 묶었다.", "say": "체인스 오브 아너는 명예의 사슬. 돌로 지은 움막에 벨을 달고, 이스트 빵을 사슬로 묶어 지킨다. 돌, 움, 베르, 이스트.", "audio": "08_coh.mp3"}]};
+const AUD = new Audio(); let curBtn = null;
+function speak(w, btn) {
+  AUD.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (w.audio) { AUD.src = 'rune/' + w.audio; AUD.play().catch(() => tts(w)); return; }
+  tts(w);
+}
+function tts(w) { if (!('speechSynthesis' in window)) return; const u = new SpeechSynthesisUtterance(w.say); u.lang = 'ko-KR'; speechSynthesis.speak(u); }
+function render(order) {
+  const L = document.getElementById('list'); L.innerHTML = '';
+  order.forEach(k => {
+    const w = D.words[k]; const c = document.createElement('div'); c.className = 'rw';
+    const runes = w.runes.map(r => { const R = D.runes[r]; return `<div class="rn"><img src="rune/${r}.webp" alt=""><b>${R.en}</b><span>${R.ko} · ${R.n}번</span></div>`; }).join('<div class="arrow">→</div>');
+    c.innerHTML = `<div class="head"><span class="name">${w.w}</span><span class="meta">${w.ko} · ${w.base}</span></div><div class="row">${runes}</div><p class="story hideq">${w.story}</p><button class="say">🔊 이야기 듣기</button>`;
+    c.addEventListener('click', e => { if (e.target.closest('.say')) { speak(w); return; } c.classList.toggle('open'); });
+    L.appendChild(c);
+  });
+}
+let order = D.words.map((_, i) => i); render(order);
+const lg = document.getElementById('legend');
+Object.entries(D.runes).sort((a, b) => a[1].n - b[1].n).forEach(([k, R]) => { const d = document.createElement('div'); d.className = 'lg'; d.innerHTML = `<img src="rune/${k}.webp" alt=""><div><b>${R.n}. ${R.en}</b><br>${R.ko} → ${R.peg}</div>`; lg.appendChild(d); });
+const set = q => { document.body.classList.toggle('quiz', q); document.getElementById('mQuiz').classList.toggle('on', q); document.getElementById('mStudy').classList.toggle('on', !q); document.querySelectorAll('.rw').forEach(c => c.classList.remove('open')); };
+document.getElementById('mStudy').onclick = () => set(false);
+document.getElementById('mQuiz').onclick = () => set(true);
+document.getElementById('mShuffle').onclick = () => { order = order.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]); const q = document.body.classList.contains('quiz'); render(order); set(q); };
+</script>
+</body>
+</html>
