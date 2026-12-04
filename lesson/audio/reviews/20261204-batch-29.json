@@ -1,0 +1,93 @@
+{
+  "batch": "20261204-batch-29",
+  "status": "accepted_for_integration",
+  "date": "2026-12-04",
+  "by": "Claude Opus 5.5 — 그림 고치기 A1(12-03)로 글이 바뀐 L12g s9 · L16a s6 다시 녹음 · Gemini 태스크 · Kore · AI 검수(따로 연 Gemini 태스크 대화가 WAV 를 원문 없이 받아 적음 · 다른 곳은 필청) · 사람 청취 없음",
+  "clips": 2,
+  "accepted": [
+    {
+      "lesson_id": "L12g",
+      "sid": "s9",
+      "version": "v6",
+      "source_commit": "312c54fdf4c90081765842d5de814c55de76bfbf",
+      "say_sha256": "878702ca8bd14f32f2ef00146dd02b1f872eac8ffc4df65437f4a24bd5e477d2",
+      "spoken_sha256": "878702ca8bd14f32f2ef00146dd02b1f872eac8ffc4df65437f4a24bd5e477d2",
+      "wav_sha256": "b4f46a2fd8b897877b34425fe7a933c523004965a49cd3a49ec4f02d32d38cc7",
+      "mp3_sha256": "5c819cc5f3ca099736d13f6713fe109d5b0f252e1fe5fcdf5e8fcfd8bed63506",
+      "duration_sec": 62.928,
+      "content_check": "blind transcript compared with spoken script (spaces/punctuation ignored); every difference resolved by must-hear re-check",
+      "audio_review": "independent Gemini task-mode conversation, MP3 given without script (multimodal audio input, not ASR)",
+      "review_independent": true,
+      "human_listening": false,
+      "pronunciation_status": "CLEAR_ALLOWED_VARIANT",
+      "structural_decode_pass": true,
+      "review": "받아 적기 원문과 같음(빠짐 · 반복 · 이어 붙임 없음) · 둘째 「히스티딘은」→[히스티드는](필청 확신 높음 · 오해 위험 낮음 — 바로 앞 「히스티딘을 떠올리자」는 또렷) · 페닐→[패닐](필청 중간 · 위험 낮음) · 못하는→[못허는]",
+      "notes": ""
+    },
+    {
+      "lesson_id": "L16a",
+      "sid": "s6",
+      "version": "v8",
+      "source_commit": "312c54fdf4c90081765842d5de814c55de76bfbf",
+      "say_sha256": "1a255553eafaede2004a8c2a9feb2c455f7c6390e5447e1179a341c8bfeb99a3",
+      "spoken_sha256": "9c6ec2f208754b29ce8bda3e976750411d8f5b35d267d545602ec62daef05e75",
+      "wav_sha256": "d0b4ced104951af66127459abdc3bd0229f0bb185cd9fc17a918f9307c82768b",
+      "mp3_sha256": "58f6460c0ebb1c1ea4b59ea06aa3976f335c35adfb5a3ab49fc55a62bd91aa29",
+      "duration_sec": 44.088,
+      "content_check": "blind transcript compared with spoken script (spaces/punctuation ignored); every difference resolved by must-hear re-check",
+      "audio_review": "independent Gemini task-mode conversation, MP3 given without script (multimodal audio input, not ASR)",
+      "review_independent": true,
+      "human_listening": false,
+      "pronunciation_status": "CLEAR_ALLOWED_VARIANT",
+      "structural_decode_pass": true,
+      "review": "받아 적기 원문과 같음(창구 셋 · 이온 모두 또렷 · 빠짐 · 반복 · 이어 붙임 없음) · 리간드 두 곳→[리건드](모음 ㅏ/ㅓ 흔들림 · 위험 중간 — 마지막 「리간드가」와 「리본의 리」 고리는 또렷) · 손목 리본→[손몽니본](표준 비음화)",
+      "notes": ""
+    }
+  ],
+  "rejected_attempts": [
+    {
+      "id": "L12g_s9_v4",
+      "status": "REDO",
+      "why": "트레오닌→[트리오닌](필청 확신 높음 · 답 낱말) · 쟁반→[쟁번]"
+    },
+    {
+      "id": "L12g_s9_v5",
+      "status": "REDO",
+      "why": "류신→[유신](필청 확신 높음 · 위험 높음 · 답 낱말) · 아예→[아이] · 아홉→[아읍]"
+    },
+    {
+      "id": "L16a_s6_v3",
+      "status": "REDO",
+      "why": "「활성화되어 형태가 바뀌고」→「활성화되어 활성화되고」(뜻 바뀜) · 조건→[족전] · 이어 붙인 흔적(30초 뒤 음색 · 잡음 단차)"
+    },
+    {
+      "id": "L16a_s6_v4",
+      "status": "REDO",
+      "why": "등불→[등풀] · 창구→[창고] · 창구→[짱꾸]"
+    },
+    {
+      "id": "L16a_s6_v5",
+      "status": "REDO",
+      "why": "이온→[이원](필청 위험 높음) · 창구→[창고](위험 높음)"
+    },
+    {
+      "id": "L16a_s6_v6",
+      "status": "REDO",
+      "why": "변화→[변어](위험 높음) · 창구→[창고]"
+    },
+    {
+      "id": "L16a_s6_v7",
+      "status": "REDO",
+      "why": "창구→[창고] 두 곳(위험 높음)"
+    }
+  ],
+  "reviews": {},
+  "acceptance_policy": "뜻이 통하는 가벼운 발음 흔들림은 수용 · 누락/뜻 뒤집힘/수 · 방향 · 부정의 잘못은 다시(사용자 기준)",
+  "method_limit": "AI 검수(따로 연 Gemini 대화가 MP3 를 원문 없이 받아 적고, 다른 곳은 A/B 필청으로 다시 확인). 사람이 듣지 않았다 — human_listening false.",
+  "note": "L12g 는 세 판(v4 · v5 · v6) 가운데 v6, L16a 는 여섯 판(v3 ~ v8) 가운데 v8. 발음 주의 줄 없이 같은 대본으로 여러 판을 만들어 고름. Kore 는 「창구」를 자주 [창고]로 읽음",
+  "review_input": "생성 대화의 WAV 를 같은 브라우저에서 받아(크기 · 기기에 내려받은 파일과 같음) 새 태스크 대화에 clip_N.wav 로 붙임 · 원문 없음",
+  "publish": {
+    "repo": "BAEggman/biology2-audio",
+    "pr": 3
+  }
+}
