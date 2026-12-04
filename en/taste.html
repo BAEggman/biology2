@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>그림으로 외우는 영단어 — 가을 장터 15단어</title>
+<style>
+  :root { --ink:#1f2a2a; --sub:#5b6766; --line:#dfe5e3; --bg:#f6f7f5; --acc:#2f5fb3; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; word-break:keep-all; }
+  main { max-width:1200px; margin:0 auto; padding:18px 14px 40px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .lead { color:var(--sub); margin:0 0 12px; font-size:14px; }
+  .modes { display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:10px; padding:7px 13px; cursor:pointer; color:var(--ink); }
+  button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .wrap { display:grid; grid-template-columns: minmax(0,1fr) 340px; gap:14px; align-items:start; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+  .stage { position:relative; border-radius:14px; overflow:hidden; background:#ddd; }
+  .stage img { display:block; width:100%; height:auto; }
+  .hl { position:absolute; border:3px dashed #ffb020; border-radius:10px; box-shadow:0 0 0 9999px rgba(0,0,0,.28); transition:all .35s; pointer-events:none; }
+  .hot { position:absolute; cursor:pointer; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .num { font-size:12px; color:var(--sub); }
+  .word { font-size:34px; font-weight:800; color:var(--acc); margin:2px 0 0; letter-spacing:.3px; }
+  .pr { font-size:15px; color:var(--sub); }
+  .mean { font-size:20px; font-weight:700; margin:6px 0 8px; }
+  .hook { display:inline-block; background:#fff4d6; border-radius:8px; padding:3px 9px; font-size:14px; margin-bottom:8px; }
+  .say { font-size:15px; margin:0; }
+  .hidden { visibility:hidden; }
+  .ctl { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:14px; }
+  .chips button { padding:3px 9px; font-size:13px; border-radius:20px; }
+  .chips button.cur { border-color:var(--acc); color:var(--acc); font-weight:700; }
+  .reveal { margin-top:10px; }
+  .other { margin-top:22px; font-size:14px; color:var(--sub); }
+  .other a { color:var(--acc); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>그림으로 외우는 영단어 — 가을 장터의 15단어</h1>
+  <p class="lead">초·중등 영단어 가운데 헷갈리기 쉬운 15개를 한 장의 장터 그림에 숨겼습니다. 그림 속 장면마다 <b>단어의 소리</b>가 우리말로 들리게 꾸며 두었어요. 설명 음성은 Gemini 로 녹음했습니다.</p>
+  <div class="modes">
+    <button id="mTour" class="on">투어 — 하나씩 배우기</button>
+    <button id="mQuiz">시험 — 그림만 보고 떠올리기</button>
+  </div>
+  <div class="wrap">
+    <div class="stage" id="stage">
+      <img src="harvest_fair.webp" alt="가을 수확 장터 그림" id="pic">
+      <div class="hl" id="hl"></div>
+    </div>
+    <div class="card">
+      <div class="num" id="num"></div>
+      <div id="ans">
+        <div class="word" id="word"></div>
+        <div class="pr" id="pr"></div>
+        <div class="mean" id="mean"></div>
+        <div class="hook" id="hook"></div>
+        <p class="say" id="say"></p>
+      </div>
+      <div class="reveal" id="revealBox" hidden><button id="reveal">정답 보기</button> <span class="pr">밝힌 장면이 어떤 영단어인지 떠올려 보세요.</span></div>
+      <div class="ctl">
+        <button id="prev">◀ 이전</button>
+        <button id="play">🔊 듣기</button>
+        <button id="next">다음 ▶</button>
+        <button id="auto">자동 넘김 꺼짐</button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
+  <p class="other">같은 방식의 다른 맛보기 → <a href="../taste.html">생물</a> · <a href="../../sketchy/taste.html">한의학</a></p>
+</main>
+<script>
+const STOPS = [{"w": "harvest", "ko": "수확", "pr": "하비스트", "hook": "할비 + 스트레칭", "say": "호박 더미 꼭대기에서 할아버지가 기지개를 켠다. 할비가 스트레칭, 하비스트. 한 해 농사를 거둔 수확이라는 뜻이다.", "box": [0.3875, 0.0336, 0.2469, 0.4255], "audio": "01_harvest.mp3"}, {"w": "neighbor", "ko": "이웃", "pr": "네이버", "hook": "네~ 이봐요!", "say": "돌담 너머 아주머니가 손을 흔들며 부른다. 네, 이봐요! 네이버. 담 하나 사이에 사는 이웃이다.", "box": [0.1281, 0.1904, 0.0813, 0.2128], "audio": "02_neighbor.mp3"}, {"w": "borrow", "ko": "빌리다", "pr": "바로우", "hook": "바로 돌려줄게요", "say": "사다리를 멘 소년이 시계를 가리킨다. 바로 돌려줄게요, 바로우. 남의 물건을 잠깐 빌린다는 뜻이다.", "box": [0.2344, 0.1904, 0.1562, 0.2464], "audio": "03_borrow.mp3"}, {"w": "abandon", "ko": "버리다", "pr": "어밴던", "hook": "어! 밴을 던졌다", "say": "풀숲에 낡은 승합차가 뒤집혀 있다. 어! 밴을 던졌네, 어밴던. 버리다라는 뜻이다.", "box": [0.0125, 0.4591, 0.1875, 0.2464], "audio": "04_abandon.mp3"}, {"w": "frighten", "ko": "겁먹게 하다", "pr": "프라이튼", "hook": "프라이팬 기름이 튄다", "say": "프라이팬에서 뜨거운 기름이 튀어 요리사가 펄쩍 물러난다. 프라이팬이 튄다, 프라이튼. 겁먹게 하다, 놀라게 하다라는 뜻이다.", "box": [0.2437, 0.4479, 0.1875, 0.1904], "audio": "05_frighten.mp3"}, {"w": "greedy", "ko": "욕심 많은", "pr": "그리디", "hook": "그리 다(多) 가져?", "say": "호박과 옥수수를 품에 넘치게 안은 아저씨. 그리 다 가져? 그리디. 욕심 많은, 탐욕스러운이라는 뜻이다.", "box": [0.4469, 0.3695, 0.1562, 0.3191], "audio": "06_greedy.mp3"}, {"w": "scold", "ko": "꾸짖다", "pr": "스콜드", "hook": "스콜(소나기)처럼 쏟아지는 잔소리", "say": "엄마 머리 위 먹구름에서 소나기가 쏟아진다. 열대의 소나기 스콜처럼 잔소리가 쏟아진다, 스콜드. 꾸짖다라는 뜻이다.", "box": [0.6375, 0.0448, 0.1625, 0.3975], "audio": "07_scold.mp3"}, {"w": "swallow", "ko": "삼키다 · 제비", "pr": "스왈로", "hook": "제비가 꿀꺽", "say": "하늘의 제비가 긴 벌레를 한입에 꿀꺽 삼킨다. 스왈로는 제비라는 뜻도, 삼키다라는 뜻도 있다. 제비가 삼킨다로 둘을 함께 기억하자.", "box": [0.8375, 0.0112, 0.1219, 0.168], "audio": "08_swallow.mp3"}, {"w": "dizzy", "ko": "어지러운", "pr": "디지", "hook": "어지러워 디지겠다", "say": "회전 그네에서 내린 아이의 눈이 빙글빙글 돈다. 어지러워 디지겠다, 디지. 어지러운이라는 뜻이다.", "box": [0.7937, 0.3135, 0.0719, 0.1568], "audio": "09_dizzy.mp3"}, {"w": "precious", "ko": "소중한", "pr": "프레셔스", "hook": "프레스(압착기) 밑 금반지", "say": "쇠 프레스가 내려오기 직전, 소녀가 금반지를 구해 낸다. 프레스, 프레셔스. 소중한, 귀중한이라는 뜻이다.", "box": [0.6438, 0.4479, 0.1875, 0.2688], "audio": "10_precious.mp3"}, {"w": "examine", "ko": "검사하다", "pr": "이그재민", "hook": "에그(egg)를 재(재다)", "say": "검사관이 달걀 하나를 자와 저울로 잰다. 에그를 재, 이그재민. 자세히 살피다, 검사하다라는 뜻이다.", "box": [0.8375, 0.4479, 0.1437, 0.2688], "audio": "11_examine.mp3"}, {"w": "fierce", "ko": "사나운", "pr": "피어스", "hook": "피어싱한 사나운 개", "say": "귀에 반짝이는 피어싱을 한 불독이 이를 드러낸다. 피어싱, 피어스. 사나운이라는 뜻이다.", "box": [0.1812, 0.7279, 0.1562, 0.2352], "audio": "12_fierce.mp3"}, {"w": "curious", "ko": "호기심 많은", "pr": "큐리어스", "hook": "Q 모양 돋보기", "say": "꼬마가 Q자 모양 돋보기로 딱정벌레를 들여다본다. 큐, 큐리어스. 궁금한 것이 많은, 호기심 많은이라는 뜻이다.", "box": [0.4062, 0.7167, 0.1313, 0.224], "audio": "13_curious.mp3"}, {"w": "anxious", "ko": "불안한", "pr": "앵셔스", "hook": "앵~ 모기 소리", "say": "모기 떼가 앵앵거리는 가운데 아저씨가 손톱을 깨문다. 앵, 앵셔스. 불안한, 걱정하는이라는 뜻이다.", "box": [0.5813, 0.7167, 0.15, 0.2833], "audio": "14_anxious.mp3"}, {"w": "pollution", "ko": "오염", "pr": "펄루션", "hook": "로션(루션)이 냇물에", "say": "냇가에 쓰러진 큰 로션 병에서 크림이 흘러들어 물고기가 배를 뒤집었다. 로션, 펄루션. 오염이라는 뜻이다.", "box": [0.7375, 0.7391, 0.2625, 0.2609], "audio": "15_pollution.mp3"}];
+let i = 0, quiz = false, shown = true, auto = false, speaking = false;
+const $ = id => document.getElementById(id);
+function voice(lang) {
+  const vs = speechSynthesis.getVoices();
+  return vs.find(v => v.lang && v.lang.replace('_','-').toLowerCase().startsWith(lang)) || null;
+}
+function utter(text, lang, rate) {
+  return new Promise(res => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === 'en' ? 'en-US' : 'ko-KR';
+    const v = voice(lang); if (v) u.voice = v;
+    u.rate = rate || 1; u.onend = u.onerror = res;
+    speechSynthesis.speak(u);
+  });
+}
+const AUD = new Audio();
+function playRec(s) {
+  return new Promise(res => {
+    if (!s.audio) return res(false);
+    AUD.src = 'audio/' + s.audio; AUD.onended = () => res(true); AUD.onerror = () => res(false);
+    AUD.play().catch(() => res(false));
+  });
+}
+async function play() {
+  stop();
+  if (quiz && !shown) return;
+  speaking = true;
+  const s = STOPS[i], my = i;
+  {
+    if (await playRec(s)) {
+      if (my !== i || !speaking) return;
+      speaking = false;
+      if (auto && my === i) setTimeout(() => { if (auto && my === i) go(i + 1, true); }, 900);
+      return;
+    }
+    if (my !== i || !speaking) return;
+  }
+  if (!('speechSynthesis' in window)) return;
+  await utter(s.w, 'en', 0.85);
+  if (my !== i || !speaking) return;
+  if (!quiz || shown) { await utter(s.say, 'ko', 1.05); if (my !== i || !speaking) return; await utter(s.w, 'en', 0.85); }
+  speaking = false;
+  if (auto && my === i) setTimeout(() => { if (auto && my === i) go(i + 1, true); }, 900);
+}
+function stop() { speaking = false; AUD.pause(); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function render() {
+  const s = STOPS[i], b = s.box;
+  Object.assign($('hl').style, { left: b[0]*100+'%', top: b[1]*100+'%', width: b[2]*100+'%', height: b[3]*100+'%' });
+  $('num').textContent = (i+1) + ' / ' + STOPS.length;
+  $('word').textContent = s.w; $('pr').textContent = '[' + s.pr + ']';
+  $('mean').textContent = s.ko; $('hook').textContent = '소리 단서: ' + s.hook; $('say').textContent = s.say;
+  $('ans').className = (quiz && !shown) ? 'hidden' : '';
+  $('revealBox').hidden = !(quiz && !shown);
+  [...$('chips').children].forEach((c, k) => { c.classList.toggle('cur', k === i); c.textContent = (quiz && !shown && k === i) ? '?' : (quiz ? (k+1) : STOPS[k].w); });
+}
+function go(k, andPlay) { stop(); i = (k + STOPS.length) % STOPS.length; shown = !quiz; render(); if (andPlay) play(); }
+STOPS.forEach((s, k) => {
+  const c = document.createElement('button'); c.onclick = () => go(k, false); $('chips').appendChild(c);
+  const h = document.createElement('div'); h.className = 'hot';
+  Object.assign(h.style, { left: s.box[0]*100+'%', top: s.box[1]*100+'%', width: s.box[2]*100+'%', height: s.box[3]*100+'%' });
+  h.title = quiz ? '' : s.w; h.onclick = () => go(k, true); $('stage').appendChild(h);
+});
+$('prev').onclick = () => go(i - 1, false);
+$('next').onclick = () => go(i + 1, auto);
+$('play').onclick = () => play();
+$('auto').onclick = () => { auto = !auto; $('auto').textContent = auto ? '자동 넘김 켜짐' : '자동 넘김 꺼짐'; $('auto').classList.toggle('on', auto); if (auto) play(); else stop(); };
+$('reveal').onclick = () => { shown = true; render(); play(); };
+$('mTour').onclick = () => { quiz = false; $('mTour').classList.add('on'); $('mQuiz').classList.remove('on'); go(0, false); };
+$('mQuiz').onclick = () => { quiz = true; auto = false; $('auto').textContent = '자동 넘김 꺼짐'; $('auto').classList.remove('on'); $('mQuiz').classList.add('on'); $('mTour').classList.remove('on'); go(0, false); };
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(i + 1, auto); if (e.key === 'ArrowLeft') go(i - 1, false); });
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+render();
+</script>
+</body>
+</html>
