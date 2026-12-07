@@ -161,7 +161,7 @@ function stopCrop(L,st){
     for(const L of LL.lessons()) for(const st of L.stops) byK[L.id+'.'+st.sid]={L,st};
     for(const [k,arr] of Object.entries(IL)){ const x=byK[k]; if(!x) die(`item_links: 없는 정거장 ${k}`);
       for(const e of arr){ if(!CARD.has(e.card)) die(`item_links ${k}: 없는 카드 ID "${e.card}"`);
-        const h=(hits[e.card]=hits[e.card]||[]); if(!h.some(y=>y.L===x.L&&y.st===x.st)) h.push(x); } } }
+        const h=(hits[e.card]=hits[e.card]||[]); if(!h.some(y=>y.L.id===x.L.id&&y.st.sid===x.st.sid)) h.push(x); } } } /* [2026-12-07] 과 id · sid 로 견줌 — lessons() 는 부를 때마다 새로 읽어 같은 정거장도 다른 객체라 겹쳐 들어갔다 */
   for(const cid of Object.keys(hits).sort()){
     /* [2026-12-03] 셋 → 여섯: 답이 여러 항목인 카드는 항목마다 정거장이 걸린다(이뇨제 3계열 = 세 기계) */
     const h=hits[cid].slice().sort((a,b)=>(b.st.box?1:0)-(a.st.box?1:0)).slice(0,6);
