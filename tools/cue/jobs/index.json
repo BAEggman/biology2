@@ -171,6 +171,14 @@
     "L15a|s11": {
      "hook": "a1d27aa2e168",
      "obj": "a45c5fe744f4"
+    },
+    "L12d|s10": {
+     "hook": "d02abc4d7be4",
+     "obj": "6ac51eeda388"
+    },
+    "L48d|s11": {
+     "hook": "591b8824c093",
+     "obj": "f9742782557f"
     }
    }
   },
@@ -307,6 +315,160 @@
     "L16a|s6": {
      "hook": "04e8acdb049e",
      "obj": "fd4c8a4969fa"
+    }
+   }
+  },
+  "1207_그림고치기A2": {
+   "날짜": "2026-12-08",
+   "닿은": {
+    "L01c|s9": {
+     "hook": "5c233f1e978f",
+     "obj": "c0a796bf538c"
+    },
+    "L03b|s6": {
+     "hook": "3ee994636185",
+     "obj": "3e9d37ad0b76"
+    },
+    "L04a|s8": {
+     "hook": "5706df2677ea",
+     "obj": "da16285feb31"
+    },
+    "L04b|s10": {
+     "hook": "b6072cbd7064",
+     "obj": "f84721b8b16d"
+    },
+    "L04b|s11": {
+     "hook": "f18bae1feaa2",
+     "obj": "06ddee0cf29b"
+    },
+    "L07c|s7": {
+     "hook": "3e5501d6d493",
+     "obj": "9e04d8693578"
+    },
+    "L08b|s5": {
+     "hook": "5f02e306b556",
+     "obj": "a27eb920029d"
+    },
+    "L10a|s6": {
+     "hook": "a2ae9d04e087",
+     "obj": "cb675242db47"
+    },
+    "L11d|s8": {
+     "hook": "479c4eb20462",
+     "obj": "0a1414f7f272"
+    },
+    "L16a|s5": {
+     "hook": "0e842bfda0de",
+     "obj": "8444d339e395"
+    },
+    "L17a|s4": {
+     "hook": "7e216c06ec99",
+     "obj": "1be92833277f"
+    },
+    "L17d|s10": {
+     "hook": "4c4859d43fd0",
+     "obj": "4e1168dd2a0f"
+    },
+    "L17d|s12": {
+     "hook": "7333d461b165",
+     "obj": "9eaec45ad30a"
+    },
+    "L20e|s3": {
+     "hook": "6980a90c178c",
+     "obj": "485a98d5b540"
+    },
+    "L25a|s1": {
+     "hook": "957513da2e01",
+     "obj": "5932edd4f6ad"
+    },
+    "L43b|s3": {
+     "hook": "60fe47bc51f9",
+     "obj": "2099eb19dca4"
+    },
+    "L45e|s4": {
+     "hook": "24fd22110793",
+     "obj": "056b031aa821"
+    },
+    "L45e|s9": {
+     "hook": "a524abb53bc2",
+     "obj": "58772d42d205"
+    },
+    "L45e|s10": {
+     "hook": "f87a08335c5f",
+     "obj": "97a9bbcc5c7c"
+    },
+    "L48d|s11": {
+     "hook": "591b8824c093",
+     "obj": "f9742782557f"
+    },
+    "L51a|s11": {
+     "hook": "ea2b4caea187",
+     "obj": "3756fe2ec332"
+    }
+   }
+  },
+  "1208_그림고치기A3A5": {
+   "날짜": "2026-12-08",
+   "닿은": {
+    "L04c|s8": {
+     "hook": "cb063bcdf69f",
+     "obj": "711a81335dcc"
+    },
+    "L04e|s8": {
+     "hook": "a32d0b74a9cc",
+     "obj": "41f543dc4aa6"
+    },
+    "L05b|s1": {
+     "hook": "83713d96d501",
+     "obj": "62dcb4be2974"
+    },
+    "L05b|s7": {
+     "hook": "2f62beaad133",
+     "obj": "da196baa70d3"
+    },
+    "L10a|s3": {
+     "hook": "1e96ba6695a8",
+     "obj": "70e2512cf48b"
+    },
+    "L10a|s5": {
+     "hook": "9f4df465fda9",
+     "obj": "40561201111d"
+    },
+    "L12d|s9": {
+     "hook": "4f146a66f79d",
+     "obj": "e1416d24f30c"
+    },
+    "L12d|s10": {
+     "hook": "d02abc4d7be4",
+     "obj": "6ac51eeda388"
+    },
+    "L15a|s4": {
+     "hook": "8835881efc50",
+     "obj": "e909991004a3"
+    },
+    "L16a|s9": {
+     "hook": "5a88a4b03c71",
+     "obj": "ded86a78492a"
+    },
+    "L17a|s10": {
+     "hook": "b4128c27c2be",
+     "obj": "65dbbe26926d"
+    },
+    "L17a|s12": {
+     "hook": "809cc45aeedc",
+     "obj": "1c3d9544ce50"
+    },
+    "L34b|s7": {
+     "hook": "75dff8db180d",
+     "obj": "72d43370d9d9"
+    },
+    "L43b|s2": {
+     "hook": "d87b2ea0441e",
+     "obj": "a4875df927fa"
+    },
+    "L45c|s8": {
+     "hook": "1b49cd61cf92",
+     "obj": "aa9e4b81844e"
     }
    }
   }
