@@ -8,7 +8,7 @@ spec.json:
    "accepted": [{"id": "L20f_s1_v2", "review": "...", "notes": "..."}, ...],
    "rejected_attempts": [...], "reviews": {...}, "extra": {...}}
 
-· 구간은 tools/audio/locked.json 에 잠겨 있어야 하고(지금 say 의 sha256 이 잠금과 같아야) 받아 적기 대조가 끝난 것만 넣는다.
+· 구간은 tools/audio/locked.json 에 잠겨 있어야 하고(예외: 「녹음됨_잠기지않음」이면서 「다시_녹음」에 있는 구간은 spec 항목에 "unlocked_ok": true 를 적어야 들어감)(지금 say 의 sha256 이 잠금과 같아야) 받아 적기 대조가 끝난 것만 넣는다.
 · manifest 항목: src = https://baeggman.github.io/biology2-audio/<과>_<sid>_<판>.mp3 · text = say · status ready · sha256 = mp3.
 · 검수 기록: lesson/audio/reviews/<batch>.json (human_listening 은 늘 false — 사람이 들은 것은 heard.json 에만 적는다).
 """
@@ -30,7 +30,9 @@ for a in spec['accepted']:
     L, sid, ver = a['id'].split('_')
     say = next(s['say'] for s in json.load(open(P('lessons', L + '.json')))['stops'] if s['sid'] == sid)
     lk = locked['잠김'].get(L, {}).get('구간', {}).get(sid)
-    if lk is None or not sha(say).startswith(lk): bad.append(f'{a["id"]}: 잠김 아님 또는 글이 바뀜'); continue
+    if a.get('unlocked_ok') and lk is None and sid in locked.get('녹음됨_잠기지않음', {}).get(L, {}) and sid in locked.get('다시_녹음', {}).get(L, {}):
+        pass  # 잠기지 않은 채 녹음된 구간(녹음됨_잠기지않음)을 글이 바뀌어 다시 녹음 — spec 에 unlocked_ok 로 밝힌 것만
+    elif lk is None or not sha(say).startswith(lk): bad.append(f'{a["id"]}: 잠김 아님 또는 글이 바뀜'); continue
     if a['id'] not in H: bad.append(f'{a["id"]}: 해시 없음'); continue
     spoken = subprocess.check_output(['node', '-e', norm + 'process.stdout.write(T.ttsNorm(process.argv[1],lex,ord,process.argv[2]))', say, L]).decode()
     h = H[a['id']]
