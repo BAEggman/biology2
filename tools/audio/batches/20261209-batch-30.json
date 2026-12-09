@@ -1,0 +1,132 @@
+{
+ "batch": "20261209-batch-30",
+ "date": "2026-12-09",
+ "by": "Claude Opus 5.5 — biology2 PR #17 · #18 로 글이 바뀐 12구간 다시 녹음 · Gemini 태스크 · Kore · AI 검수(따로 연 Gemini 태스크 대화가 MP3 를 원문 없이 받아 적음) · 사람 청취 없음",
+ "hashes": "tools/audio/batches/hashes_20261209.txt",
+ "accepted": [
+  {
+   "id": "L04a_s8_v6",
+   "status": "CLEAR",
+   "review": "받아 적기 원문과 같음(외배엽 · 유즐 또렷 · 빠짐 · 반복 · 이어 붙임 없음) · 뻗듯→[뻗뜯] 표준 경음"
+  },
+  {
+   "id": "L04c_s8_v3",
+   "status": "CLEAR_ALLOWED_VARIANT",
+   "review": "받아 적기 원문과 같음 · 누운→[눈] 축약 · 나뉜→[나닌](위험 낮음)"
+  },
+  {
+   "id": "L05a_s6_v2",
+   "status": "CLEAR_ALLOWED_VARIANT",
+   "review": "겹비늘→[겹비눌](소품 낱말 · 위험 낮음) · 「것을」 모음 늘어짐 · 끝 「분무기다」 강조"
+  },
+  {
+   "id": "L05b_s1_v3",
+   "status": "CLEAR_ALLOWED_VARIANT",
+   "review": "받아 적기 원문과 같음(이어 붙임 · 음색 단차 없음) · 누운→[놓은](소품 낱말 · 위험 낮음) · 균류=[귤류] 표준 유음화",
+   "unlocked_ok": true,
+   "notes": "잠기지 않은 채 녹음된 구간(녹음됨_잠기지않음) — 글이 바뀌어 다시 녹음"
+  },
+  {
+   "id": "L05b_s7_v3",
+   "status": "CLEAR_ALLOWED_VARIANT",
+   "review": "빵 덩이 또렷 · 노랑 칸→[노란 칸] · 나뉜→[나닌] · 접합포자낭→[접합포자랑](유음 흔들림 · 위험 중간 — 바로 앞 「접합균」은 또렷)",
+   "unlocked_ok": true,
+   "notes": "잠기지 않은 채 녹음된 구간(녹음됨_잠기지않음) — 글이 바뀌어 다시 녹음"
+  },
+  {
+   "id": "L07c_s7_v2",
+   "status": "CLEAR_ALLOWED_VARIANT",
+   "review": "받아 적기 원문과 같음 · 파란 토르→[파란 도루](위험 낮음)"
+  },
+  {
+   "id": "L10a_s3_v3",
+   "status": "CLEAR_ALLOWED_VARIANT",
+   "review": "에이 유 지 · 지 티 피 모두 [지] · 네모 또렷 · 둘째 정거장→[정거정](소품 낱말 · 위험 낮음) · 「에이 유」 뒤 0.6초 쉼"
+  },
+  {
+   "id": "L12d_s10_v5",
+   "status": "CLEAR_ALLOWED_VARIANT",
+   "review": "선반 · 시스테인 · 이덱 또렷 · 빠짐 · 반복 · 이어 붙임 없음 · 물먹은→[물목은] · 모자라면→[모저라면] · 구슬로→[구솔로](소품 낱말 · 위험 낮음 — 뒤 「물먹은」 「구슬」은 또렷)"
+  },
+  {
+   "id": "L15a_s4_v4",
+   "status": "CLEAR_ALLOWED_VARIANT",
+   "review": "지 엠 피 두 곳 [지] · 상태로 또렷 · 회색 고리→[회색꼬리](표준 경음화) · 행동→[행돔](위험 낮음)"
+  },
+  {
+   "id": "L16a_s9_v4",
+   "status": "CLEAR",
+   "review": "받아 적기 원문과 같음(지 원 · 세포주기 · 나뉜다 또렷) · 벽의→[벽에] 표준 · 창구의→[창꾸에]"
+  },
+  {
+   "id": "L20e_s3_v2",
+   "status": "CLEAR",
+   "review": "받아 적기 원문과 같음(트로핀은=[트로피는] 표준 연음)"
+  },
+  {
+   "id": "L34a_s13_v5",
+   "status": "CLEAR_ALLOWED_VARIANT",
+   "review": "씨방 · 부푼 · 품은 또렷 · 한가운데 뒤 「의」 덧읽음(뜻 같음) · 소포자엽 · 대포자엽 어절 끊어 읽음"
+  }
+ ],
+ "rejected_attempts": [
+  {
+   "id": "L04a_s8_v5",
+   "status": "REDO",
+   "why": "외배엽→[외배역] · 유즐→[유줄](답 낱말) · 21초 뒤 음량 · 음색 단차(이어 붙임 의심)"
+  },
+  {
+   "id": "L05b_s1_v2",
+   "status": "REDO",
+   "why": "16~38초 음색 단차 · 보코더 왜곡(이어 붙임 의심)"
+  },
+  {
+   "id": "L05b_s7_v2",
+   "status": "REDO",
+   "why": "빵 덩이→[빵똥이](뜻 바뀜)"
+  },
+  {
+   "id": "L10a_s3_v2",
+   "status": "REDO",
+   "why": "에이 유 지→[쥐](답 낱말) · 네모→[네무]"
+  },
+  {
+   "id": "L12d_s10_v3",
+   "status": "REDO",
+   "why": "20~31초 음량 +4.5dB · 음색 단차(이어 붙임 의심)"
+  },
+  {
+   "id": "L12d_s10_v4",
+   "status": "REDO",
+   "why": "시스테인→[실스테인](답 낱말) · 선반→[천반] · 이덱→[이댁]"
+  },
+  {
+   "id": "L15a_s4_v3",
+   "status": "REDO",
+   "why": "지 엠 피→[쥐 엠 피] 두 곳 · 상태로→[상드로]"
+  },
+  {
+   "id": "L16a_s9_v2",
+   "status": "REDO",
+   "why": "지 원→[쥐 원](답 낱말)"
+  },
+  {
+   "id": "L16a_s9_v3",
+   "status": "REDO",
+   "why": "셔츠→[셔추] · 세포주기→[세포주규] · 대개→[대기에] · 이합체→[이압체]"
+  },
+  {
+   "id": "L34a_s13_v4",
+   "status": "REDO",
+   "why": "부푼→[보푼] · 품은→[부문] · 씨방→[시방](답 낱말)"
+  }
+ ],
+ "extra": {
+  "note": "첫 판 12 가운데 4 통과 · 다시 8 가운데 7 둘째 판 통과 · L12d 는 v3(이어 붙임) · v4(시스테인→실스테인) 뒤 v5. 다시 만들 때 「지」를 [쥐]로 읽는 버릇 · 답 낱말에 발음 주의 줄을 붙임",
+  "review_input": "생성 대화의 WAV 를 받아 96kbps mono MP3 로 바꾸고, 새 태스크 대화에 clip_N.mp3 ZIP 으로 붙임 · 원문 없음",
+  "publish": {
+   "repo": "BAEggman/biology2-audio",
+   "pr": 4
+  }
+ }
+}
