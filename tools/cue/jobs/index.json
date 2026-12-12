@@ -520,6 +520,71 @@
      "obj": "f9fd4477fe00"
     }
    }
+  },
+  "1212_장면다시짜기": {
+   "날짜": "2026-12-12",
+   "닿은": {
+    "L45d|s1": {
+     "hook": "95f4d7420d31",
+     "obj": "fe850405f727"
+    },
+    "L45d|s2": {
+     "hook": "758a5c8a7e41",
+     "obj": "3bd555ab00df"
+    },
+    "L45d|s3": {
+     "hook": "4ede4cca8eab",
+     "obj": "663000e59172"
+    },
+    "L45d|s4": {
+     "hook": "774bc5c36baa",
+     "obj": "93ad47172f43"
+    },
+    "L45d|s5": {
+     "hook": "6abc04b9da5d",
+     "obj": "73e7693ca600"
+    },
+    "L45d|s7": {
+     "hook": "c44db292d171",
+     "obj": "f9db5c846ecf"
+    },
+    "L45d|s8": {
+     "hook": "902cc2a931e8",
+     "obj": "9617302f83fe"
+    },
+    "L45d|s9": {
+     "hook": "c4928f46bab9",
+     "obj": "ec2821fae0fa"
+    },
+    "L45d|s10": {
+     "hook": "321e1cad3fa6",
+     "obj": "a46fb19a2362"
+    },
+    "L45d|s11": {
+     "hook": "d935c28b1da9",
+     "obj": "31fb004f686b"
+    },
+    "L20d|s8": {
+     "hook": "758a5c8a7e41",
+     "obj": "fb5851c2dfed"
+    },
+    "L45a|s7": {
+     "hook": "0410171f7a9b",
+     "obj": "1c9dff55d601"
+    },
+    "L45e|s2": {
+     "hook": "13e6ea265738",
+     "obj": "75b20e8be5a4"
+    },
+    "L45e|s7": {
+     "hook": "6018620609df",
+     "obj": "2ca0a1b93abb"
+    },
+    "L45e|s10": {
+     "hook": "f87a08335c5f",
+     "obj": "3d9dbbc57596"
+    }
+   }
   }
  },
  "다듬음": [
